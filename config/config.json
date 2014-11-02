@@ -1,0 +1,90 @@
+{
+	"statsd": {
+		"host": "1.2.3.4",
+		"port": 8125,
+		"sample_rate": 1,
+		"base_stat_bucket": "hardware.CLUSTER.HOST-IPADDRESS"
+	},
+	"stats": [
+		{
+			"command": "top -bn1 | grep 'load average' | sed 's/.*load average: *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*.*/\\1/'",
+			"statsd_tag": "load_average.1_min"
+		},
+		{
+			"command": "top -bn1 | grep 'load average' | sed 's/.*load average: *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*.*/\\2/'",
+			"statsd_tag": "load_average.5_min"
+		},
+		{
+			"command": "top -bn1 | grep 'load average' | sed 's/.*load average: *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*, *\\([0-9.]*\\)%*.*/\\3/'",
+			"statsd_tag": "load_average.15_min"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.*, *\\([0-9.]*\\)%* id.*/\\1/' | awk '{print 100 - $1}'",
+			"statsd_tag": "cpu.usage"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) us.*/\\1/'",
+			"statsd_tag": "cpu.us"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) sy.*/\\1/'",
+			"statsd_tag": "cpu.sy"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) ni.*/\\1/'",
+			"statsd_tag": "cpu.ni"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) id.*/\\1/'",
+			"statsd_tag": "cpu.id"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) wa.*/\\1/'",
+			"statsd_tag": "cpu.wa"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) hi.*/\\1/'",
+			"statsd_tag": "cpu.hi"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) si.*/\\1/'",
+			"statsd_tag": "cpu.si"
+		},
+		{
+			"command": "top -bn1 | grep 'Cpu(s)' | sed 's/.* \\([0-9.]*\\) st.*/\\1/'",
+			"statsd_tag": "cpu.st"
+		},
+		{
+			"command": "top -bn1 | grep 'Tasks' | sed 's/.* \\([0-9]*\\) total.*/\\1/'",
+			"statsd_tag": "tasks.total"
+		},
+		{
+			"command": "top -bn1 | grep 'Tasks' | sed 's/.* \\([0-9]*\\) running.*/\\1/'",
+			"statsd_tag": "tasks.running"
+		},
+		{
+			"command": "top -bn1 | grep 'Tasks' | sed 's/.* \\([0-9]*\\) sleeping.*/\\1/'",
+			"statsd_tag": "tasks.sleeping"
+		},
+		{
+			"command": "top -bn1 | grep 'Tasks' | sed 's/.* \\([0-9]*\\) stopped.*/\\1/'",
+			"statsd_tag": "tasks.stopped"
+		},
+		{
+			"command": "top -bn1 | grep 'Tasks' | sed 's/.* \\([0-9]*\\) zombie.*/\\1/'",
+			"statsd_tag": "tasks.zombie"
+		},
+		{
+			"command": "top -bn1 | grep 'KiB Mem' | sed 's/.* \\([0-9.]*\\) total.*/\\1/' | awk '{print $1/1000000}'",
+			"statsd_tag": "memory.total"
+		},
+		{
+			"command": "top -bn1 | grep 'KiB Mem' | sed 's/.* \\([0-9.]*\\) used.*/\\1/' | awk '{print $1/1000000}'",
+			"statsd_tag": "memory.used"
+		},
+		{
+			"command": "top -bn1 | grep 'KiB Mem' | sed 's/.* \\([0-9.]*\\) free.*/\\1/' | awk '{print $1/1000000}'",
+			"statsd_tag": "memory.free"
+		}
+	]
+}
