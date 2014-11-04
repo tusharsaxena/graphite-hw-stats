@@ -23,21 +23,20 @@ class Command:
 	logger = None
 
 	# -------------------------------------
-	def __init__(self, command, logger):
+	def __init__(self, logger):
 		# -------------------------------------
-		self.command = command
 		self.logger = logger
 
 	# -------------------------------------
-	def execute(self):
+	def execute(self, command):
 		# -------------------------------------
 		try:
 			t_start = time.time()
-			p = subprocess.Popen(self.command, shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+			p = subprocess.Popen(command, shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 			lines = ''.join(p.communicate())
 			stat = float(lines[:-1])
 			execution_time = time.time() - t_start
-			log_msg = 'Command = %s :: Execution Time = %s' % (self.command, execution_time)
+			log_msg = 'Command = %s :: Execution Time = %s' % (command, execution_time)
 			self.logger.logf(level=self.logger.DEBUG, module='command', operation='execute', msg=log_msg)
 			return lines, stat, execution_time
 		except Exception as _:

@@ -30,14 +30,15 @@ class HardwareStats:
 	def __init__(self, logger):
 		# -------------------------------------
 		self.logger = logger
+		self.cc = Command(logger=self.logger)
 
 	# -------------------------------------
 	def execute(self, statsd_client=None, statsd_tag=None, command=None):
 		# -------------------------------------
 		try:
 			# Execute command
-			cc = Command(logger=self.logger, command=command)
-			lines, stat, execution_time = cc.execute()
+			
+			lines, stat, execution_time = self.cc.execute(command=command)
 			log_msg = '%s | Stat = %s :: Execution Time = %s' % (statsd_tag, stat, execution_time)
 			self.logger.logf(verbose=True, level=self.logger.INFO, module='hardwarestats', operation='execute', msg=log_msg)
 			log_msg = '%s | Lines = %s' % (statsd_tag, lines.split('\n'))
